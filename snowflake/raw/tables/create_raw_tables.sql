@@ -1,0 +1,74 @@
+create table if not exists rakshit_pipeline_db.raw.users(
+    C_0 VARCHAR,
+    USER_ID VARCHAR,
+    NAME VARCHAR,
+    EMAIL VARCHAR,
+    password  varchar,
+    AGE VARCHAR,
+    GENDER VARCHAR,
+    MARITAL_STATUS VARCHAR,
+    OCCUPATION VARCHAR,
+    MONTHLY_INCOME VARCHAR,
+    EDUCATIONAL_QUALIFICATIONS VARCHAR,
+    FAMILY_SIZE VARCHAR
+);
+
+
+
+create table if not exists rakshit_pipeline_db.raw.food(
+c0 varchar,
+f_id varchar,
+item varchar, 
+veg_or_non_veg varchar
+);
+
+
+
+create table if not exists rakshit_pipeline_db.raw.menu(
+c0 varchar,
+menu_id varchar, 
+r_id varchar,
+f_id varchar,
+cuisine varchar, 
+price varchar
+);
+
+
+
+create table if not exists rakshit_pipeline_db.raw.orders(
+order_item_id varchar,
+order_id varchar, 
+r_id varchar,
+f_id varchar,
+price varchar, 
+quantity varchar, 
+line_amount varchar
+);
+
+
+
+create table if not exists rakshit_pipeline_db.raw.restaurant(
+c0 varchar ,
+id varchar,
+name varchar,
+city varchar, 
+rating varchar, 
+rating_count varchar, 
+cost varchar, 
+cuisine varchar,
+lic_no varchar, 
+link varchar, 
+address varchar, 
+menu varchar
+);
+
+create table if not exists rakshit_pipeline_db.raw.reviews(
+review_id varchar, 
+order_id varchar, 
+user_id varchar, 
+restaurant_id varchar, 
+rating varchar, 
+comment varchar,
+review_date varchar
+);
+
