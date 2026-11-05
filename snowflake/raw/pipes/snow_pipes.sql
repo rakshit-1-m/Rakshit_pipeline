@@ -29,7 +29,7 @@ auto_ingest = false
 as
 copy into rakshit_pipeline_db.raw.orders
 from @rakshit_pipeline_db.raw.csv_stage
-pattern = '.*order_item[.]csv'
+pattern = '.*order_items[.]csv'
 file_format = (format_name ='rakshit_pipeline_db.raw.csv_format')
 on_error = 'continue';
 
@@ -54,7 +54,7 @@ file_format = (format_name = 'rakshit_pipeline_db.raw.csv_format')
 on_error = 'continue';
 
 
-create pipe if not exists rakshit_pipeline_db.raw.reviews
+create pipe if not exists rakshit_pipeline_db.raw.reviews_pipe
 auto_ingest =false
 as
 copy into rakshit_pipeline_db.raw.reviews
@@ -62,3 +62,4 @@ from @rakshit_pipeline_db.raw.csv_stage
 pattern = '.*reviews[.]csv'
 file_format = (format_name = 'rakshit_pipeline_db.raw.csv_format')
 on_error = 'continue';
+
