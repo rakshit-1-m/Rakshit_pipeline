@@ -11,13 +11,7 @@ desc user "RAKSHIT";
 
 
 alter user rakshit
-set rsa_public_key = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv1UQGbYjKJAFcSqzWfvq
-5BddYOm9+cx7dOdrubMaTEr6kQ5lRg+sKgcKYInP+PXlkkfHVFRrdufFwKRTGNLy
-tdHsQBkScZo32OHswCjsPaKKCZqciNJMUqVjTYISepQKJVVtfKHXmg8lKYpkjgHR
-tO4pirKhJG7kilWajpVdjowrKWTHvsakGZ5ADDmAZkFqAA9mxCi97uSjh+TuWo8W
-94/QBSU7DrZwbb/ECcOePJtuRdxCxymqqRK7m7TbImSSz9JJefJfo8zUk7W8zLCy
-+aGafs3thrc8/fEeLgWxlQA9YK2e700vgJ6HCtHHeetOespx7WGyGR4GD5chc0f1
-7QIDAQAB';
+set rsa_public_key = '<rsa_key>';
 
 
 SELECT *
