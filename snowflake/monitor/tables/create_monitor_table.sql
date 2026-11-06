@@ -42,3 +42,20 @@ CREATE TABLE IF NOT EXISTS
     CREATED_AT        TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
 );
 
+CREATE TABLE if not exists rakshit_pipeline_db.monitoring.PIPE_FILE_LOG
+(
+    FILE_NAME STRING,
+    pipe_name string,
+    LOAD_TS TIMESTAMP,
+    status varchar(30),
+    message varchar(10000)
+);
+
+CREATE TABLE if not exists RAKSHIT_PIPELINE_DB.MONITORING.PIPE_RUN_LOG
+(
+    RUN_ID STRING,
+    RUN_TS TIMESTAMP_NTZ,
+    FILES_FOUND NUMBER,
+    STATUS STRING,
+    MESSAGE STRING
+);
