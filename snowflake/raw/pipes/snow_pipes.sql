@@ -45,3 +45,12 @@ COPY INTO RAKSHIT_PIPELINE_DB.RAW.REVIEWS
 FROM @RAKSHIT_PIPELINE_DB.RAW.CSV_STAGE/reviews/
 FILE_FORMAT = (FORMAT_NAME = 'RAKSHIT_PIPELINE_DB.RAW.CSV_FORMAT')
 ON_ERROR = 'CONTINUE';
+
+
+create or replace pipe rakshit_pipeline_db.raw.real_order_pipe 
+auto_ingest = false
+as 
+copy into rakshit_pipeline_db.raw.real_order
+from @rakshit_pipeline_db.raw.csv_stage/real_order
+file_format = (format_name = 'rakshit_pipeline_db.raw.csv_format')
+on_error = 'continue';
