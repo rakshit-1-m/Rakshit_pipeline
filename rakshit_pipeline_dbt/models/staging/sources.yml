@@ -69,3 +69,19 @@ sources:
           - name: USER_ID
             data_tests:
               - not_null
+
+      - name : real_orders
+        description : this table contains raw data for orders
+        columns :
+          - name : order_id 
+            data_tests :
+              - not_null
+          - name : order_date 
+            data_tests :
+              - not_null 
+          - name : order_timestamp 
+            data_tests : 
+              - not_null 
+          - name : user_id 
+            data_tests : 
+              - not_null 

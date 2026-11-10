@@ -22,4 +22,4 @@ models:
     +materialized: view
   marts:
     +schema : marts
-    +materialized : views
+    +materialized : table
