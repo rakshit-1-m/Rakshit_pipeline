@@ -182,3 +182,7 @@ FROM TABLE(
 SELECT *
 FROM ALL_LOADS
 ORDER BY LAST_LOAD_TIME DESC;
+
+
+
+show grants to role dbt_role;
