@@ -1,3 +1,4 @@
+
 version: 2
 
 sources:
@@ -7,8 +8,64 @@ sources:
 
     tables:
       - name: users
+        description: Contains user information.
+        columns:
+          - name: USER_ID
+            data_tests:
+              - not_null
+
       - name: food
+        description: Contains food item information.
+        columns:
+          - name: F_ID
+            data_tests:
+              - not_null
+
       - name: menu
+        description: Contains restaurant menu and food item details.
+        columns:
+          - name: MENU_ID
+            data_tests:
+              - not_null
+          - name: R_ID
+            data_tests:
+              - not_null
+          - name: F_ID
+            data_tests:
+              - not_null
+
       - name: orders
+        description: Contains individual order item details.
+        columns:
+          - name: ORDER_ITEM_ID
+            data_tests:
+              - not_null
+          - name: ORDER_ID
+            data_tests:
+              - not_null
+          - name: F_ID
+            data_tests:
+              - not_null
+
       - name: restaurants
+        description: Contains restaurant information.
+        columns:
+          - name: ID
+            data_tests:
+              - not_null
+          - name: NAME
+            data_tests:
+              - not_null
+
       - name: reviews
+        description: Contains customer reviews for restaurants.
+        columns:
+          - name: REVIEW_ID
+            data_tests:
+              - not_null
+          - name: ORDER_ID
+            data_tests:
+              - not_null
+          - name: USER_ID
+            data_tests:
+              - not_null
