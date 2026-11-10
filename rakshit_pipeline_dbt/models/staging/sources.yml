@@ -47,7 +47,7 @@ sources:
             data_tests:
               - not_null
 
-      - name: restaurants
+      - name: restaurant
         description: Contains restaurant information.
         columns:
           - name: ID
