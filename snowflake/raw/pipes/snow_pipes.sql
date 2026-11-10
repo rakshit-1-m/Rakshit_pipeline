@@ -51,6 +51,6 @@ create or replace pipe rakshit_pipeline_db.raw.real_order_pipe
 auto_ingest = false
 as 
 copy into rakshit_pipeline_db.raw.real_order
-from @rakshit_pipeline_db.raw.csv_stage/real_order
+from @rakshit_pipeline_db.raw.csv_stage/real_order/
 file_format = (format_name = 'rakshit_pipeline_db.raw.csv_format')
 on_error = 'continue';
