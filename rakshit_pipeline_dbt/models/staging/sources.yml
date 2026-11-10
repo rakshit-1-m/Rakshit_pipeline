@@ -70,7 +70,7 @@ sources:
             data_tests:
               - not_null
 
-      - name : real_orders
+      - name : real_order
         description : this table contains raw data for orders
         columns :
           - name : order_id 
