@@ -1,7 +1,7 @@
 list @rakshit_pipeline_db.raw.csv_stage;
 
 show pipes in rakshit_pipeline_db.raw;
-
+DESC FILE FORMAT RAKSHIT_PIPELINE_DB.RAW.CSV_FORMAT;
 list @rakshit_pipeline_db.raw.csv_stage;
 
 DESC TABLE RAKSHIT_PIPELINE_DB.MONITORING.PIPE_FILE_LOG;
