@@ -1,0 +1,303 @@
+
+version: 2
+
+models:
+  - name: stg_food
+    description: "This model contains cleaned and transformed food data with appropriate data types."
+
+    columns:
+      - name: food_id
+        description: "Unique identifier assigned to each food item."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: item
+        description: "Name of the food item."
+
+      - name: veg_or_non_veg
+        description: "Indicates whether the food item is vegetarian or non-vegetarian."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Veg', 'Non-veg']
+
+
+
+  - name: stg_menu
+    description: "This model contains cleaned and transformed restaurant menu data with appropriate data types."
+
+    columns:
+      - name: menu_id
+        description: "Identifier assigned to a menu record."
+        data_tests:
+          - not_null
+
+      - name: restaurant_id
+        description: "Identifier of the restaurant associated with the menu item."
+        data_tests:
+          - not_null
+
+      - name: food_id
+        description: "Identifier of the food item associated with the menu record."
+        data_tests:
+          - not_null
+
+      - name: cuisine
+        description: "Cuisine categories associated with the restaurant menu item."
+
+      - name: price
+        description: "Price of the food item offered by the restaurant."
+        data_tests:
+          - not_null
+
+  - name: stg_orders
+    description: "This model contains cleaned and transformed order item data with appropriate data types."
+
+    columns:
+      - name: order_item_id
+        description: "Unique identifier assigned to each individual order item."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: "Identifier of the customer order to which the item belongs."
+        data_tests:
+          - not_null
+
+      - name: restaurant_id
+        description: "Identifier of the restaurant fulfilling the order."
+        data_tests:
+          - not_null
+
+      - name: food_id
+        description: "Identifier of the food item included in the order."
+        data_tests:
+          - not_null
+
+      - name: price
+        description: "Price of a single unit of the food item."
+        data_tests:
+          - not_null
+
+      - name: line_amount
+        description: "Total amount charged for the order item, calculated using unit price and quantity."
+        data_tests:
+          - not_null
+
+      - name: quantity
+        description: "Number of units of the food item included in the order."
+        data_tests:
+          - not_null
+
+
+  - name: stg_real_order
+    description: "This model contains cleaned and transformed customer order data, including order details, sales metrics, payment information, and delivery information."
+
+    columns:
+      - name: order_id
+        description: "Unique identifier assigned to each customer order."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_timestamp
+        description: "Timestamp indicating the exact date and time when the order was placed."
+        data_tests:
+          - not_null
+
+      - name: order_date
+        description: "Date on which the customer order was placed."
+        data_tests:
+          - not_null
+
+      - name: user_id
+        description: "Identifier of the customer who placed the order."
+        data_tests:
+          - not_null
+
+      - name: restaurant_id
+        description: "Identifier of the restaurant associated with the order."
+        data_tests:
+          - not_null
+
+      - name: restaurant_city
+        description: "City or locality associated with the restaurant."
+
+      - name: cuisine
+        description: "Cuisine categories offered by the restaurant."
+
+      - name: items_count
+        description: "Number of distinct food items included in the order."
+
+      - name: sales_qty
+        description: "Total quantity of food units sold in the order."
+
+      - name: subtotal
+        description: "Total food amount before discounts, delivery fees, and taxes."
+
+      - name: discount
+        description: "Discount amount applied to the order."
+
+      - name: delivery_fee
+        description: "Delivery charges applied to the order."
+
+      - name: gst
+        description: "Goods and Services Tax charged on the order."
+
+      - name: sales_amount
+        description: "Final order amount after applicable discounts, delivery fees, and taxes."
+
+      - name: currency
+        description: "Currency code used for the order amount, such as INR."
+
+      - name: payment_method
+        description: "Payment method used by the customer, such as UPI, Card, or COD."
+
+      - name: order_status
+        description: "Current or final status of the order, such as Delivered or Cancelled."
+
+      - name: customer_rating
+        description: "Rating provided by the customer for the order."
+
+      - name: delivery_time_min
+        description: "Time taken to deliver the order, measured in minutes."
+
+
+
+  - name: stg_restaurant
+    description: "This model contains cleaned and transformed restaurant information, including location, ratings, pricing, cuisine, and restaurant links."
+
+    columns:
+      - name: restaurant_id
+        description: "Unique identifier assigned to each restaurant."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: restaurant_name
+        description: "Name of the restaurant."
+        data_tests:
+          - not_null
+
+      - name: city
+        description: "City in which the restaurant is located."
+        data_tests:
+          - not_null
+
+      - name: rating
+        description: "Average customer rating of the restaurant. May be NULL when there are too few ratings."
+
+      - name: rating_count
+        description: "Text indicating the number of customer ratings available for the restaurant."
+
+      - name: cost
+        description: "Approximate cost associated with dining at the restaurant."
+
+      - name: cuisine
+        description: "Cuisine categories offered by the restaurant."
+
+      - name: license_number
+        description: "Food business license number associated with the restaurant."
+
+      - name: restaurant_link
+        description: "URL linking to the restaurant's listing on Swiggy."
+
+      - name: address
+        description: "Physical address of the restaurant."
+
+      - name: menu_path
+        description: "Relative file path pointing to the restaurant's menu data."
+
+
+  - name: stg_review
+    description: "This model contains cleaned and transformed customer review data, including ratings, comments, order references, and review dates."
+
+    columns:
+      - name: review_id
+        description: "Unique identifier assigned to each customer review."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: "Identifier of the order associated with the customer review."
+        data_tests:
+          - not_null
+
+      - name: user_id
+        description: "Identifier of the customer who submitted the review."
+        data_tests:
+          - not_null
+
+      - name: restaurant_id
+        description: "Identifier of the restaurant being reviewed."
+        data_tests:
+          - not_null
+
+      - name: rating
+        description: "Numerical rating provided by the customer for the order or restaurant."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+
+      - name: comment
+        description: "Written feedback provided by the customer about their experience."
+
+      - name: review_date
+        description: "Date on which the customer submitted the review."
+        data_tests:
+          - not_null
+  
+  
+  - name: stg_user
+    description: "This model contains cleaned and transformed customer information, including demographic details, occupation, income, education, and family size."
+
+    columns:
+      - name: user_id
+        description: "Unique identifier assigned to each customer."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_name
+        description: "Full name of the customer."
+        data_tests:
+          - not_null
+
+      - name: email
+        description: "Email address associated with the customer."
+        data_tests:
+          - not_null
+
+      - name: age
+        description: "Age of the customer in years."
+        data_tests:
+          - not_null
+
+      - name: gender
+        description: "Gender value recorded for the customer."
+
+      - name: marital_status
+        description: "Marital status of the customer, such as Single or Married."
+
+      - name: occupation
+        description: "Occupation or employment category of the customer."
+
+      - name: monthly_income
+        description: "Monthly income category recorded for the customer."
+
+      - name: educational_qualifications
+        description: "Highest educational qualification recorded for the customer."
+
+      - name: family_size
+        description: "Number of members in the customer's family."
+        data_tests:
+          - not_null
+
+
+  
+
+    

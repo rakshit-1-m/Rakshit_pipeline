@@ -18,7 +18,7 @@ deduplicated as (
 cleaned as (
 
     select
-        f_id,
+        food_id,
 
         item,
 

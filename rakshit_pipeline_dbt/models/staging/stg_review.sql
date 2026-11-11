@@ -7,7 +7,7 @@ with source_data as (
 
 deduplicate as (
 
-    select
+    select distinct
         try_to_number(review_id)        as review_id,
         try_to_number(order_id)         as order_id,
         try_to_number(user_id)          as user_id,

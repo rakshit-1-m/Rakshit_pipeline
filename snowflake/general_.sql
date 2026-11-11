@@ -317,7 +317,7 @@ from rakshit_pipeline_db.raw.food;
 
 -- menu table 
 
-select count(*) from rakshit_pipeline_db.raw.menu;
+select price from rakshit_pipeline_db.raw.menu where price like '%₹%';
 select * from rakshit_pipeline_db.raw.menu limit 10;
 
 select count(*) , count(distinct menu_id)
@@ -399,7 +399,7 @@ FROM rakshit_pipeline_db.raw.real_order;
 
 
 -- now we check restaurant tables and there data 
- select * from rakshit_pipeline_db.raw.restaurant limit 5;
+ select * from rakshit_pipeline_db.raw.restaurant where name is null ;
 
 -- duplicate uniwue id now we check if whole record is duplicate
 select id , count(*)
@@ -429,4 +429,26 @@ from rakshit_pipeline_db.raw.reviews;
 
 -- now checking for users table 
 
-select * from rakshit_pipeline_db.raw.users;
+select * from rakshit_pipeline_db.raw.users limit 5;
+
+select count(*) , count(distinct user_id) from rakshit_pipeline_db.raw.users;
+
+select * from rakshit_pipeline_db.staging.stg_user limit 5 ;
+
+select
+ restaurant_id,
+ count(*)
+from rakshit_pipeline_db.staging.stg_restaurant
+group by restaurant_id
+having count(*) > 1
+order by count(*) desc;
+
+
+select email,count(*) from rakshit_pipeline_db.staging.stg_user
+group by email
+having count(*) > 1
+order by count(*) desc
+limit 10;
+
+select user_id from rakshit_pipeline_db.raw.users
+where email= 'zsmith@example.net';
