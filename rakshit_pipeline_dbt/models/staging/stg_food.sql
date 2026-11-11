@@ -1,22 +1,42 @@
-WITH source AS (
+with source_data as (
 
-    SELECT *
-    FROM {{ source('raw', 'food') }}
+    select *
+    from {{ source('raw', 'food') }}
 
 ),
 
-renamed AS (
+deduplicated as (
 
-    SELECT
-        TRIM(F_ID) AS FOOD_ID,
-        NULLIF(TRIM(ITEM), '') AS FOOD_NAME,
-        UPPER(TRIM(VEG_OR_NON_VEG)) AS FOOD_CATEGORY
+    select distinct
+        trim(f_id) as food_id,
+        trim(item) as item,
+        trim(veg_or_non_veg) as veg_or_non_veg
+    from source_data
 
-    FROM source
+),
+
+cleaned as (
+
+    select
+        f_id,
+
+        item,
+
+        case
+            when upper(trim(veg_or_non_veg)) = 'VEG'
+                then 'Veg'
+
+            when upper(trim(veg_or_non_veg)) in ('NON-VEG', 'NON VEG')
+                then 'Non-veg'
+
+            else veg_or_non_veg
+        end as veg_or_non_veg
+
+    from deduplicated
+    where item is not null
+      and veg_or_non_veg is not null
 
 )
 
-SELECT *
-FROM renamed
-
-
+select *
+from cleaned

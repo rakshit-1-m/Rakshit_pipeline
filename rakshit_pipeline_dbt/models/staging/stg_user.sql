@@ -1,12 +1,24 @@
-select 
-    user_id::number as customer_id, 
-    name as customer_name, 
-    lower(email) as email,
-    try_to_number(age) as age, 
-    gender, 
-    marital_status, 
-    occupation,
-    monthly_income as income_band, 
-    educational_qualifications, 
-    try_to_number(family_size) as family_size
-from {{ source('raw', 'users') }} where try_to_number(user_id) is not null
+with source_data as (
+
+    select *
+    from {{ source('raw', 'reviews') }}
+
+),
+
+deduplicate as (
+
+    select
+        try_to_number(review_id)        as review_id,
+        try_to_number(order_id)         as order_id,
+        try_to_number(user_id)          as user_id,
+        try_to_number(restaurant_id)    as restaurant_id,
+        try_to_number(rating)           as rating,
+        trim(comment)                   as comment,
+        try_to_date(review_date)        as review_date
+
+    from source_data
+
+)
+
+select *
+from deduplicate

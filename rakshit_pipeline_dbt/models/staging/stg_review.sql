@@ -1,12 +1,24 @@
-select
-r.review_id,
-r.order_id,
-r.user_id::number as customer_id,
-r.restaurant_id::string as restaurant_id,
-r.rating::number as rating,
-r.comment::string as comment,
-r.review_date::DATE as review_date,
-res.city as city,
-from {{ source('raw', 'reviews') }} r
-left join {{ ref('stg_restaurant') }} res on r.restaurant_id = res.restaurant_id
-where r.comment is not null
+with source_data as (
+
+    select *
+    from {{ source('raw', 'reviews') }}
+
+),
+
+deduplicate as (
+
+    select
+        try_to_number(review_id)        as review_id,
+        try_to_number(order_id)         as order_id,
+        try_to_number(user_id)          as user_id,
+        try_to_number(restaurant_id)    as restaurant_id,
+        try_to_number(rating)           as rating,
+        trim(comment)                   as comment,
+        try_to_date(review_date)        as review_date
+
+    from source_data
+
+)
+
+select *
+from deduplicate

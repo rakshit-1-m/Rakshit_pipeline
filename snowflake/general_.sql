@@ -251,3 +251,182 @@ LIMIT 20;
 
 
 select * from rakshit_pipeline_db.raw.menu;
+
+
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME,
+    DATA_TYPE,
+    ORDINAL_POSITION
+FROM RAKSHIT_PIPELINE_DB.INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'RAW'
+  AND TABLE_NAME IN (
+      'USERS',
+      'FOOD',
+      'MENU',
+      'ORDERS',
+      'RESTAURANTS',
+      'REVIEWS',
+      'REAL_ORDER'
+  )
+ORDER BY TABLE_NAME, ORDINAL_POSITION;
+
+-- lets understand each table in detail and see how to transform them 
+
+select count(*) from rakshit_pipeline_db.raw.food;
+
+select * from rakshit_pipeline_db.raw.food limit 10;
+
+-- now we check if f_id is unqiue or not 
+
+select count(*) , count(distinct f_id ) as unique_key from rakshit_pipeline_db.raw.food;
+
+select f_id , count(*) as t from rakshit_pipeline_db.raw.food
+group by f_id 
+having t>1
+limit 20;
+
+select count(*),count (distinct f_id,veg_or_non_veg,item) as r 
+from rakshit_pipeline_db.raw.food;
+-- conclusion they are duplicates 
+-- now we check for nulls
+
+SELECT
+    COUNT(*) AS TOTAL_ROWS,
+    COUNT_if (F_ID is null ) AS FID_NOT_NULL,
+    COUNT_if (ITEM is null) AS ITEM_NOT_NULL,
+    COUNT_if(VEG_OR_NON_VEG is null) AS TYPE_NOT_NULL
+FROM rakshit_pipeline_db.raw.food;
+
+
+select * from rakshit_pipeline_db.raw.food 
+where item is null;
+-- got 2 null records here 
+
+-- now we check for cardinality of data in each column one by one 
+
+select count(*) , item 
+from rakshit_pipeline_db.raw.food
+group by item ;
+
+select distinct item
+from rakshit_pipeline_db.raw.food;
+
+-- all unique mostly 
+
+
+-- menu table 
+
+select count(*) from rakshit_pipeline_db.raw.menu;
+select * from rakshit_pipeline_db.raw.menu limit 10;
+
+select count(*) , count(distinct menu_id)
+from rakshit_pipeline_db.raw.menu;
+
+select count(*),count (distinct menu_id,r_id,f_id,price,cuisine) as r 
+from rakshit_pipeline_db.raw.menu;
+
+SELECT
+    MENU_ID,
+    COUNT(*) AS CNT
+FROM rakshit_pipeline_db.raw.MENU
+GROUP BY MENU_ID
+HAVING COUNT(*) > 2
+ORDER BY CNT DESC
+LIMIT 20;
+
+-- twice duplicated rows  conclusion
+
+select count(*) as toatl_rows,
+count_if(menu_id is null) as menu_null,
+count_if(r_id is null ) as r_null,
+count_if(price is null) as price_null,
+count_if(cuisine is null) as cuisine_null,
+count_if(f_id is null) as f_null
+
+from rakshit_pipeline_db.raw.menu;
+
+-- no null values 
+
+-- order_item tables 
+ select count(*) ,count(distinct order_item_id)from rakshit_pipeline_db.raw.orders;
+
+ select * from rakshit_pipeline_db.raw.orders order by order_id desc limit 20;
+
+ -- 2 duplicates as pervious table order_item_id is unique
+
+ SELECT
+    COUNT(*) AS TOTAL_ROWS,
+    COUNT_IF(ORDER_ID IS NULL) AS NULL_ORDER_ID,
+    COUNT_IF(R_ID IS NULL) AS NULL_R_ID,
+    COUNT_IF(F_ID IS NULL) AS NULL_F_ID,
+    COUNT_IF(PRICE IS NULL) AS NULL_PRICE,
+    COUNT_IF(QUANTITY IS NULL) AS NULL_QUANTITY,
+    COUNT_IF(LINE_AMOUNT IS NULL) AS NULL_LINE_AMOUNT
+FROM RAKSHIT_PIPELINE_DB.RAW.orders;
+
+-- no nulls 
+
+
+-- now turn for real order table 
+
+select count(*) ,count(distinct order_id) from rakshit_pipeline_db.raw.real_order;
+select * from rakshit_pipeline_db.raw.real_order order by order_id desc limit 20;
+-- all unique rows 
+
+SELECT
+    COUNT(*) AS TOTAL_ROWS,
+    COUNT_IF(ORDER_ID IS NULL) AS ORDER_ID_NULLS,
+    COUNT_IF(ORDER_TIMESTAMP IS NULL) AS ORDER_TIMESTAMP_NULLS,
+    COUNT_IF(ORDER_DATE IS NULL) AS ORDER_DATE_NULLS,
+    COUNT_IF(USER_ID IS NULL) AS USER_ID_NULLS,
+    COUNT_IF(R_ID IS NULL) AS R_ID_NULLS,
+    COUNT_IF(RESTAURANT_CITY IS NULL) AS RESTAURANT_CITY_NULLS,
+    COUNT_IF(CUISINE IS NULL) AS CUISINE_NULLS,
+    COUNT_IF(ITEMS_COUNT IS NULL) AS ITEMS_COUNT_NULLS,
+    COUNT_IF(SALES_QTY IS NULL) AS SALES_QTY_NULLS,
+    COUNT_IF(SUBTOTAL IS NULL) AS SUBTOTAL_NULLS,
+    COUNT_IF(DISCOUNT IS NULL) AS DISCOUNT_NULLS,
+    COUNT_IF(DELIVERY_FEE IS NULL) AS DELIVERY_FEE_NULLS,
+    COUNT_IF(GST IS NULL) AS GST_NULLS,
+    COUNT_IF(SALES_AMOUNT IS NULL) AS SALES_AMOUNT_NULLS,
+    COUNT_IF(CURRENCY IS NULL) AS CURRENCY_NULLS,
+    COUNT_IF(PAYMENT_METHOD IS NULL) AS PAYMENT_METHOD_NULLS,
+    COUNT_IF(ORDER_STATUS IS NULL) AS ORDER_STATUS_NULLS,
+    COUNT_IF(CUSTOMER_RATING IS NULL) AS CUSTOMER_RATING_NULLS,
+    COUNT_IF(DELIVERY_TIME_MIN IS NULL) AS DELIVERY_TIME_MIN_NULLS
+FROM rakshit_pipeline_db.raw.real_order;
+
+
+-- now we check restaurant tables and there data 
+ select * from rakshit_pipeline_db.raw.restaurant limit 5;
+
+-- duplicate uniwue id now we check if whole record is duplicate
+select id , count(*)
+from rakshit_pipeline_db.raw.restaurant
+group by 1
+having count(*)>1
+order by id asc;
+
+
+--yes whole record is duplicate now 
+
+
+-- now we check for reviews table 
+select * from rakshit_pipeline_db.raw.reviews limit 5;
+select count(*),count(distinct review_id) from rakshit_pipeline_db.raw.reviews;
+-- duplicate records and review id is unique 
+select count_if(review_id is null),
+count_if(order_id is null),
+count_if (user_id is null),
+count_if(restaurant_id is null),
+count_if(rating is null),
+count_if(comment is null),
+count_if(review_date is null)
+from rakshit_pipeline_db.raw.reviews;
+
+-- no null value 
+
+-- now checking for users table 
+
+select * from rakshit_pipeline_db.raw.users;

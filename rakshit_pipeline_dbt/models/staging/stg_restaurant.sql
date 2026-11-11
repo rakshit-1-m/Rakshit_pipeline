@@ -1,10 +1,28 @@
-select 
-    id::number as restaurant_id, 
-    name as restaurant_name,
-    trim(coalesce(regexp_substr(city, '[^,]+$'), city)) as city,
-    try_to_decimal(nullif(rating, '--'), 3, 1) as rating,
-    try_to_number(regexp_substr(rating_count, '[0-9]+')) as rating_count,
-    try_to_number(regexp_substr(cost, '[0-9]+')) as cost_for_two,
-    cuisine, 
-    lic_no as license_no
-from {{ source('raw', 'restaurant') }} where try_to_number(id) is not null
+with source_data as (
+
+    select *
+    from {{ source('raw', 'restaurant') }}
+
+),
+
+deduplicate as (
+
+    select
+        try_to_number(id)                              as restaurant_id,
+        trim(name)                                     as restaurant_name,
+        trim(city)                                     as city,
+        try_to_number(rating),
+        trim(rating_count)                             as rating_count,
+        try_to_number(
+            regexp_replace(cost, '[^0-9]', '')
+        )                                              as cost,
+        trim(cuisine)                                  as cuisine,
+        trim(lic_no)                                   as license_number,
+        trim(link)                                     as restaurant_link,
+        trim(address)                                  as address,
+        trim(menu)                                     as menu_path
+    from source_data
+)
+
+select *
+from deduplicate
