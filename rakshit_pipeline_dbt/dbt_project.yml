@@ -17,9 +17,17 @@ snapshot-paths:
   - snapshots
 models:
   rakshit_pipeline_dbt:
-  staging:
-    +schema: staging
-    +materialized: view
-  marts:
-    +schema : marts
-    +materialized : table
+  
+    staging:
+      +schema: staging
+      +materialized: view
+
+      
+    intermediate:
+      +schema: INTERMEDIATE
+      +materialized: view
+
+      
+    marts:
+      +schema : marts
+      +materialized : table

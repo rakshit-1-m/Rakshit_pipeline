@@ -19,6 +19,7 @@ FROM RAKSHIT_PIPELINE_DB.MONITORING.PIPE_RUN_LOG
 ORDER BY RUN_TS DESC;
 
 
+
 SELECT *
 FROM RAKSHIT_PIPELINE_DB.MONITORING.PIPE_FILE_LOG
 ORDER BY LOAD_TS DESC;
@@ -452,3 +453,19 @@ limit 10;
 
 select user_id from rakshit_pipeline_db.raw.users
 where email= 'zsmith@example.net';
+
+
+desc pipe rakshit_pipeline_db.raw.orders_pipe;
+
+
+select max(user_id) from rakshit_pipeline_db.raw.users;
+
+
+select order_id,count(*) from rakshit_pipeline_db.staging.stg_real_order
+group by order_id
+order by count(*) desc;
+
+
+SELECT *
+FROM RAKSHIT_PIPELINE_DB.STAGING.STG_USER
+LIMIT 10;

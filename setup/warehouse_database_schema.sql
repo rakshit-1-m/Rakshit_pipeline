@@ -24,3 +24,15 @@ comment ='schema used to store all analytics and business data';
 
 create schema if not exists rakshit_pipeline_db.monitoring
 comment = 'schema used to store error record and used to store monitoring tables (which uses metadata for recovery)';
+
+create schema if not exists rakshit_pipeline_db.snapshots
+comment = 'schema used to store snapshots of older version of data for versioning';
+
+create schema if not exists rakshit_pipeline_db.intermediate
+comment = 'schema used to store intermediate data';
+
+create schema if not exists rakshit_pipeline_db.marts
+comment = 'schema used to store all analytics and business data';
+
+create schema if not exists rakshit_pipeline_db.facts
+comment = 'schema used to store fact tables/data';
