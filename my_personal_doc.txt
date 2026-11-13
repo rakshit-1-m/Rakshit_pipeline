@@ -6,8 +6,8 @@ we have 7 files
         3) restaurnt - it contains information of all the restaurants liusted on platform 
         4) menu - it contaims information of all the menus with what food in it and in which restaurnt it is
         5) reviews - it contains information of all the reviews that are given by user to particular restaurant 
-        6) orders - it contains information of item wise thing in order , which items were order by this particular order table
-        7) order_item - it contains information about overall orders
+        6) orders_item - it contains information of item wise thing in order , which items were order by this particular order table
+        7) order - it contains information about overall orders
 
 
 

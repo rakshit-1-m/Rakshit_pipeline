@@ -618,3 +618,7 @@ select food_id , count(*)
 from rakshit_pipeline_db.staging.stg_food
 group by food_id
 having count(*)>1;
+
+
+select * from rakshit_pipeline_db.marts.fact_orders_item
+where order_id = 2385132;
