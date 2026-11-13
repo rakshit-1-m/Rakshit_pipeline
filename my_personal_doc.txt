@@ -1,0 +1,19 @@
+-- this is overall understading of the project 
+
+we have 7 files    
+        1) users - it contains information oof all users detail 
+        2) food - it gives unique id to all food items irrespective of where they are served
+        3) restaurnt - it contains information of all the restaurants liusted on platform 
+        4) menu - it contaims information of all the menus with what food in it and in which restaurnt it is
+        5) reviews - it contains information of all the reviews that are given by user to particular restaurant 
+        6) orders - it contains information of item wise thing in order , which items were order by this particular order table
+        7) order_item - it contains information about overall orders
+
+
+
+overall architecture 
+
+File arrives -> Python discovers the file -> Snowpipe receives a notification -> Snowflake loads the data ->
+
+dbt executes staging models -> Intermediate transformations execute -> MARTS models execute
+
