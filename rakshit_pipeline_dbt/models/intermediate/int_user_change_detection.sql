@@ -23,4 +23,4 @@ SELECT
         'FAMILY_SIZE'
     ]) }} AS RECORD_HASH
 
-FROM {{ ref('stg_user') }}
+FROM {{ source('staging','current_users') }}

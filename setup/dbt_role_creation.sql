@@ -29,7 +29,7 @@ GRANT CREATE VIEW ON SCHEMA RAKSHIT_PIPELINE_DB.FACTS TO ROLE RAKSHIT_PIPELINE_D
 
 
 
-
+grant execute task on  account to role rakshit_pipeline_dbt_role; 
 
 GRANT ROLE RAKSHIT_PIPELINE_DBT_ROLE TO USER RAKSHIT;
 

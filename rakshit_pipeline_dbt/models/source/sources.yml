@@ -30,4 +30,12 @@ sources:
         
       - name : real_order
         description : this table contains raw data for orders
+
+  - name : staging
+    database : rakshit_pipeline_db
+    schema : staging
+
+    tables : 
+      - name : current_users
+        description : contains updated and only proper records of users
         

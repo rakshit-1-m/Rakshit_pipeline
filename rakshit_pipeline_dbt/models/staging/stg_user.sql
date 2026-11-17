@@ -3,7 +3,8 @@
     materialized='incremental',
     incremental_strategy='merge',
     unique_key='USER_ID',
-    alias='STG_USERs'
+    on_schema_change='sync_all_columns',
+    alias='STG_USERS'
 ) }}
 
 with source_data as (
@@ -12,10 +13,12 @@ with source_data as (
     from {{ source('raw', 'users') }}
 
     {% if is_incremental() %}
-        where ingested_at > (
-            select coalesce(
-                max(ingested_at),
-                '1900-01-01'::timestamp_ltz
+        where ingested_at >= (
+            select dateadd(
+                minute, -5, coalesce(
+                    max(ingested_at),
+                    '1900-01-01'::timestamp_ltz
+                )
             )
             from {{ this }}
         )
@@ -37,7 +40,6 @@ deduplicated as (
         trim(educational_qualifications)
             as educational_qualifications,
         try_to_number(family_size) as family_size,
-        trim(password),
         ingested_at,
         source_file,
         source_row_number
