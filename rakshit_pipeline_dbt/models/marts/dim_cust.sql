@@ -2,7 +2,7 @@
 with source_data as (
 
     select *
-    from {{ ref('stg_user') }}
+    from {{ source('staging','current_users') }}
 
 ),
 
