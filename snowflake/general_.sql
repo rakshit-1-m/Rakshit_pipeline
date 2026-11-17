@@ -690,3 +690,11 @@ SELECT
 FROM rakshit_pipeline_db.raw.food
 WHERE ITEM = 'Paneer Butter Masala'
 GROUP BY 1,2;
+
+
+select * from rakshit_pipeline_db.raw.users 
+where name =  'Mark Bradford';
+
+
+select * from rakshit_pipeline_db.staging.stg_users
+limit 2;

@@ -3,7 +3,7 @@
     materialized='incremental',
     incremental_strategy='merge',
     unique_key='USER_ID',
-    alias='STG_USER'
+    alias='STG_USERs'
 ) }}
 
 with source_data as (
@@ -37,7 +37,7 @@ deduplicated as (
         trim(educational_qualifications)
             as educational_qualifications,
         try_to_number(family_size) as family_size,
-
+        trim(password),
         ingested_at,
         source_file,
         source_row_number
