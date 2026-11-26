@@ -1,0 +1,41 @@
+
+version: 2
+
+sources:
+  - name: raw
+    database: RAKSHIT_PIPELINE_DB
+    schema: RAW
+
+    tables:
+      - name: users
+        description: Contains user information.
+
+      - name: food
+        description: Contains food item information.
+
+      - name: menu
+        description: Contains restaurant menu and food item details.
+
+      - name: orders
+        description: Contains individual order item details.
+
+
+      - name: restaurant
+        description: Contains restaurant information.
+
+        
+      - name: reviews
+        description: Contains customer reviews for restaurants.
+        
+        
+      - name : real_order
+        description : this table contains raw data for orders
+
+  - name : staging
+    database : rakshit_pipeline_db
+    schema : staging
+
+    tables : 
+      - name : current_users
+        description : contains updated and only proper records of users
+        

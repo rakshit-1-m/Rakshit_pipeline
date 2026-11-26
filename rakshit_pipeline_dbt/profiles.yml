@@ -1,0 +1,10 @@
+rakshit_pipeline_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: RAKSHIT_PIPELINE_DBT_ROLE
+      warehouse: RAKSHIT_PIPELINE_WH
+      database: RAKSHIT_PIPELINE_DB
+      schema: STAGING
+      threads: 8
