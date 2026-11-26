@@ -807,15 +807,6 @@ FROM RAKSHIT_PIPELINE_DB.STAGING.CURRENT_USERS
 WHERE USER_ID = 101;
 
 
-SELECT
-    USER_ID,
-    USER_NAME,
-    OCCUPATION,
-    RECORD_HASH
-FROM RAKSHIT_PIPELINE_DB.STAGING.CURRENT_USERS
-WHERE USER_ID = 101;
-
-
 
 desc task rakshit_pipeline_db.staging.users_task;
 
@@ -888,5 +879,49 @@ FROM RAKSHIT_PIPELINE_DB.SNAPSHOTS.USER_SNAPSHOT
 WHERE USER_ID = 101
 ORDER BY DBT_VALID_FROM;
 
+
 select * from rakshit_pipeline_db.intermediate.int_user_change_detection
 where user_id = 101;
+
+
+EXECUTE DBT PROJECT
+    RAKSHIT_PIPELINE_DB.STAGING.RAKSHIT_PIPELINE_DBT
+    ARGS = 'build --target dev';
+
+
+
+
+
+
+    alter task rakshit_pipeline_db.monitoring.load_audit_task suspend;
+    desc task rakshit_pipeline_db.monitoring.load_error_task;
+    desc task rakshit_pipeline_db.monitoring.load_audit_load_task;
+
+    desc task rakshit_pipeline_db.staging.restaurants_task;
+    desc task rakshit_pipeline_db.staging.users_task;
+
+
+    desc file format rakshit_pipeline_db.raw.csv_format;
+
+    desc pipe rakshit_pipeline_db.raw.users_pipe;
+
+
+
+    select * from rakshit_pipeline_db.staging.current_users
+    where user_id = 999999;
+
+
+    show tasks in schema rakshit_pipeline_db.staging;
+
+    alter task rakshit_pipeline_db.staging.users_task suspend ;
+
+
+    show streams in schema rakshit_pipeline_db.staging;
+
+    SELECT
+    SUM(CREDITS_USED) AS TOTAL_CREDITS_USED,
+FROM SNOWFLAKE.ACCOUNT_USAGE.METERING_HISTORY
+WHERE START_TIME >= DATEADD(hour, -5, CURRENT_TIMESTAMP());
+
+show warehouses;
+alter warehouse rakshit_pipeline_wh suspend;

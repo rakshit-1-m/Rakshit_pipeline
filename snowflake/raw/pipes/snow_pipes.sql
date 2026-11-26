@@ -152,3 +152,4 @@ on_error = 'continue';
 
 list @rakshit_pipeline_db.raw.csv_stage;
 desc pipe rakshit_pipeline_db.raw.users_pipe;
+

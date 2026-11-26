@@ -15,7 +15,7 @@ with source_data as (
     {% if is_incremental() %}
         where ingested_at >= (
             select dateadd(
-                minute, -5, coalesce(
+                minute, -30, coalesce(
                     max(ingested_at),
                     '1900-01-01'::timestamp_ltz
                 )
